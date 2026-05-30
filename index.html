@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>案件管理 - 数据导入</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">案件管理 / 数据导入</p>
+          <h1>批量导入案件数据</h1>
+          <p class="hero-text">上传 CSV 文件，系统会自动校验必填字段、日期格式、案件状态和重复案件编号，确认无误后一键导入本地案件库。</p>
+        </div>
+        <div class="hero-actions">
+          <button class="secondary" type="button" id="download-template">下载导入模板</button>
+          <button class="secondary" type="button" id="export-cases" disabled>导出导入结果</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="导入统计">
+        <article><strong id="imported-count">0</strong><span>已入库案件</span></article>
+        <article><strong id="preview-count">0</strong><span>待确认导入</span></article>
+        <article><strong id="error-count">0</strong><span>校验问题</span></article>
+        <article><strong id="total-amount">¥0.00</strong><span>涉案金额合计</span></article>
+      </section>
+
+      <section class="panel upload-panel">
+        <div>
+          <h2>上传案件文件</h2>
+          <p>请使用模板表头：案件编号、案件名称、案件类型、案件来源、立案日期、案件状态、承办人、涉案金额、备注。</p>
+        </div>
+        <label class="upload-box">
+          <input id="case-file" type="file" accept=".csv,text/csv" />
+          <span>选择 CSV 文件</span>
+          <small id="file-name">支持 UTF-8 CSV，首行为表头</small>
+        </label>
+      </section>
+
+      <p id="notice" class="notice hidden"></p>
+
+      <section id="error-panel" class="panel error-panel hidden">
+        <h2>校验错误</h2>
+        <ul id="error-list"></ul>
+      </section>
+
+      <section id="preview-panel" class="panel hidden">
+        <div class="section-title">
+          <h2>导入预览</h2>
+          <div class="button-group">
+            <button class="secondary" type="button" id="cancel-preview">取消预览</button>
+            <button type="button" id="confirm-import" disabled>确认导入</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="preview-table"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>案件库</h2>
+          <button class="danger-button" type="button" id="clear-cases" disabled>清空本地数据</button>
+        </div>
+        <div id="empty-state" class="empty-state">暂无案件数据，请先上传并确认导入。</div>
+        <div class="table-wrap hidden" id="case-table"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

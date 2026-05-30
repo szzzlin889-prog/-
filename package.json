@@ -1,0 +1,11 @@
+{
+  "name": "case-management-import",
+  "version": "1.0.0",
+  "private": true,
+  "description": "案件管理数据导入功能演示应用",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8088",
+    "test": "node --test"
+  }
+}
